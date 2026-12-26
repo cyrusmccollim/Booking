@@ -1,0 +1,14 @@
+ALTER TABLE event DROP FOREIGN KEY event_ibfk_1;
+ALTER TABLE seat DROP FOREIGN KEY seat_ibfk_1;
+
+ALTER TABLE venue MODIFY id BIGINT NOT NULL;
+ALTER TABLE event MODIFY venue_id BIGINT NOT NULL;
+ALTER TABLE seat MODIFY venue_id BIGINT NOT NULL;
+
+ALTER TABLE event
+ADD CONSTRAINT fk_event_venue
+FOREIGN KEY (venue_id) REFERENCES venue(id);
+
+ALTER TABLE seat
+ADD CONSTRAINT fk_seat_venue
+FOREIGN KEY (venue_id) REFERENCES venue(id);

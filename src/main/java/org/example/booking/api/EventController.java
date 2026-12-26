@@ -1,6 +1,7 @@
 package org.example.booking.api;
 
 import org.example.booking.model.Event;
+import org.example.booking.model.Seat;
 import org.example.booking.service.EventService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,5 +25,10 @@ public class EventController {
     @GetMapping("/{id}")
     public Event getEventById(@PathVariable Long id) {
         return eventService.findById(id);
+    }
+
+    @GetMapping("/{id}/seats")
+    public List<Seat> getSeatsByEventId(@PathVariable Long id) {
+        return eventService.findSeatsById(id);
     }
 }

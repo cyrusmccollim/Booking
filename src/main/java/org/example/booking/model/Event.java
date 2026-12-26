@@ -23,7 +23,7 @@ public class Event {
     private Long ticketPrice;
 
     @Column(name = "venue_id")
-    private Integer venueId;
+    private Long venueId;
 
     protected Event() {
     }
@@ -44,7 +44,7 @@ public class Event {
         return ticketPrice;
     }
 
-    public Integer getVenueId() {
+    public Long getVenueId() {
         return venueId;
     }
 }
